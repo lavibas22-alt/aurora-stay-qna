@@ -3,7 +3,7 @@ from langchain_openai import ChatOpenAI
 import os
 
 # Retrieve the top-k relevant chunks from the vector store
-def retrieve(query: str, k: int = 2,vectorstore=None) -> list[str]:
+def retrieve(query: str, k: int = 3,vectorstore=None) -> list[str]:
     results = vectorstore.similarity_search(query, k=k)
 
     # Return each chunk with its content and metadata
@@ -16,7 +16,7 @@ def retrieve(query: str, k: int = 2,vectorstore=None) -> list[str]:
 def generate(query, retrieved_chunks,model) -> str:
 
     prompt = f"""
-    You are an AI assistant answering questions about medical insurance policies.
+    You are an AI assistant answering questions about AuroraStay hotel policies and property information.
 
     User Query:
     {query}
@@ -35,7 +35,7 @@ def generate(query, retrieved_chunks,model) -> str:
     8. Keep the answer concise, clear, and easy to understand.
     9. Do not invent benefits, exclusions, limits, waiting periods, conditions, or coverage details.
     10. If the information is insufficient, say:
-        "The available policy documents do not contain enough information to answer this question."
+        "The available AuroraStay documents do not contain enough information to answer this question."
         If the retrieved information conflicts, clearly mention the conflict.
 
     Answer:
@@ -46,7 +46,7 @@ def generate(query, retrieved_chunks,model) -> str:
 # Define the full RAG pipeline combining retrieval and generation
 def rag(
     query: str,
-    k: int = 2,
+    k: int = 3,
     model_name: str = "gpt-4o-mini",
     temperature: float = 0.0,
     top_p: float = 1.0,
